@@ -24,9 +24,8 @@
 [data-v=b]{--head:Italiana;--body:Bellefair;--size:20px}
 [data-v=c]{--head:Imperial;--body:Cormorant;--size:21px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html,body{height:100%;overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--size)/1.5 var(--body),Georgia,serif;font-variant-numeric:lining-nums;text-align:center;overflow-x:clip}
-body.shut{overflow:hidden}
 h2,p{margin:0;text-wrap:balance}
 section{position:relative;max-width:640px;margin:auto;padding:64px 24px}
 h2,.sign{font:400 60px/1.15 var(--head),cursive;color:var(--ink)}
@@ -51,8 +50,6 @@ h2 i,.sign i{font-style:normal}
 #cover.gone .front{opacity:0}
 .seal{width:158px;height:158px;border:1px solid var(--green);border-radius:50%;padding:0;cursor:pointer;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--line);font:400 50px/1 Pinyon;white-space:nowrap;padding-right:14px}
 .seal span{font-size:32px;color:var(--green);margin:0 2px 0 8px}
-#invite{padding:0 0 40px}
-#invite img{display:block;width:100%;height:auto;margin-bottom:18px}
 #date>p{margin:8px 0 26px}
 .scratch{position:relative;-webkit-user-select:none;user-select:none;width:min(100%,350px);height:330px;margin:auto;overflow:hidden;border:1px solid var(--green);outline:1px solid var(--line);outline-offset:5px}
 .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
@@ -101,8 +98,45 @@ h2 i,.sign i{font-style:normal}
 [data-v=b] #clock b{font-family:Italiana;font-size:50px}
 .sign{margin:14px 0 0;white-space:nowrap;font-size:52px}[data-v=c] .sign{font-size:60px}strong,#clock b{font-variant-numeric:lining-nums!important}[data-v=a] #form b,[data-v=b] #form b,[data-v=a] #form legend,[data-v=b] #form legend{font-weight:400;color:var(--plum);font-size:1.08em}
 .end{display:block;width:78%;margin:30px 0 0 auto}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}main{scroll-behavior:auto}}
+
+/* one full screen per page; a swipe moves to the next */
+main{height:100vh;height:100dvh;overflow:hidden auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+main::-webkit-scrollbar{display:none}
+main.free{scroll-snap-type:none}
+main>section{max-width:none;min-height:100%;padding:20px max(24px,calc(50vw - 296px)) 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+main>section>*{max-width:100%}
+.js main>section:not(#invite)>:not(.next){opacity:0;transform:translateY(14px);transition:opacity .9s .15s,transform .9s .15s}
+.js main>section.in>:not(.next){opacity:1!important;transform:none!important}
+.next{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:48px;min-height:46px;padding:0 14px 6px;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:17px;line-height:1.3}
+.next::after{content:"";width:10px;height:10px;margin-top:1px;border:solid var(--green);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+main #invite{height:100%;padding:0 0 56px;justify-content:flex-start}
+.card{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;width:min(100vw,calc((100vh - 56px)*.7145));width:min(100vw,calc((100dvh - 56px)*.7145));min-height:0}
+.card img{display:block;width:100%;height:auto;flex:none}
+.card .mid{flex:0 1 auto;height:36vw;min-height:0;margin:-1px 0}
+main .scratch{margin:0}
+@media(min-aspect-ratio:7/10){.card .mid{display:none}}
+#date .next{opacity:0;pointer-events:none;transition:opacity .8s 1s}#date.done .next{opacity:1;pointer-events:auto}
+#reveal:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+main .frame{width:min(100%,400px,calc((100vh - 130px)*.68));width:min(100%,400px,calc((100dvh - 130px)*.68));padding:0 26px}
+.divider{width:min(82%,330px);margin-bottom:12px}#end .divider{margin:26px auto 10px}
+#rsvp h2.abbr{font-size:40px;margin-bottom:0}
+#form,#thanks{width:100%;margin-top:16px}
+#form>label,#form fieldset{margin-bottom:14px}
+#form input[type=text]{min-height:46px;margin-top:4px;padding:8px 12px}
+#form textarea{min-height:84px;height:84px;margin-top:6px;padding:8px 12px}
+#form small{font-size:15px;line-height:1.35}
+.pick{margin-top:4px}.pick label{min-height:48px}
+#msg{min-height:0;margin-top:6px}
+.ask{margin-top:4px;font-size:15px;text-wrap:wrap}.ask a{padding:3px 1px}.ask .no{display:inline-block;font-size:15px;letter-spacing:0;white-space:nowrap}
+#rsvp{padding-bottom:40px}#rsvp .next{min-height:30px;bottom:2px}
+#clock{width:100%;margin-bottom:36px}
+@media(min-height:800px){#form textarea{height:120px}#form>label,#form fieldset{margin-bottom:20px}#rsvp h2.abbr{font-size:46px}}
+@media(max-height:730px){#rsvp{padding:10px max(20px,calc(50vw - 296px)) 30px}#rsvp .divider{width:210px;margin-bottom:4px}#rsvp h2.abbr{font-size:32px}#rsvp>p{font-size:16px}#form,#thanks{margin-top:8px}#form>label,#form fieldset{margin-bottom:9px}#form input[type=text]{min-height:42px;padding:6px 12px}#form textarea{min-height:64px;height:64px}.pick label{min-height:44px}#send{min-height:46px;padding:9px}#msg{margin-top:2px}}
+@media(max-height:630px){#rsvp .divider{display:none}#date h2{font-size:52px}main .scratch{height:300px}}
+@media(max-height:520px){main{scroll-snap-type:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="cover" role="dialog" aria-label="Invitation">
@@ -111,8 +145,8 @@ h2 i,.sign i{font-style:normal}
 </div>
 <main>
 <section id="invite">
-  <img src="img/invitation.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY.">
-  <a class="btn" href="#date">Reveal the date</a><br><button class="link" id="replay">Replay opening</button>
+  <div class="card" role="img" aria-label="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY."><img src="img/card-top.webp" width="1429" height="1035" alt=""><img class="mid" src="img/card-middle.png" alt=""><img src="img/card-bottom.webp" width="1429" height="965" alt=""></div>
+  <a class="next" href="#date">Reveal the date</a>
 </section>
 <section id="date">
   <h2><i>S</i>ave the <i>D</i>ate</h2>
@@ -121,7 +155,8 @@ h2 i,.sign i{font-style:normal}
     <div class="under" id="under"><span>2027</span><div class="row"><span>Saturday</span><strong>27</strong><span>March</span></div><span>6 PM to 11 PM</span></div>
     <canvas id="foil" aria-hidden="true"></canvas>
   </div>
-  <button class="link" id="reveal" style="margin-top:18px">Reveal without scratching</button>
+  <button class="link" id="reveal">Reveal without scratching</button>
+  <a class="next" href="#venue" aria-label="Next page"></a>
 </section>
 <section id="venue">
   <div class="frame">
@@ -133,6 +168,7 @@ h2 i,.sign i{font-style:normal}
     <p class="when">Saturday, March 27, 2027<br>6:00 PM to 11:00 PM</p>
     <a class="btn" style="background:var(--bg);color:var(--ink)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terrace%20on%20the%20Park%2C%2052-11%20111th%20Street%2C%20Corona%2C%20NY%2011368">Open in Google Maps</a>
   </div>
+  <a class="next" href="#rsvp" aria-label="Next page"></a>
 </section>
 <section id="rsvp">
   <img class="divider" src="img/divider.webp" alt="">
@@ -144,11 +180,12 @@ h2 i,.sign i{font-style:normal}
     <fieldset><legend>Will you be attending?</legend><div class="pick">
       <span><input type="radio" id="yes" name="attending" value="Yes" required><label for="yes">Joyfully accept</label></span>
       <span><input type="radio" id="no" name="attending" value="No"><label for="no">Regretfully decline</label></span></div></fieldset>
-    <label id="party"><b>Who is in your party?</b><small>Please give each guest’s name or relation, such as partner or children, and the total number of people, including you.</small><textarea id="guests" rows="4" maxlength="800" required></textarea></label>
+    <label id="party"><b>Who is in your party?</b><small>Names or relation (partner, children) and the total number of people, including you</small><textarea id="guests" rows="4" maxlength="800" required></textarea></label>
     <button class="btn solid" id="send">Send RSVP</button><p id="msg" role="status"></p>
   </form>
   <div id="thanks" tabindex="-1" hidden><h2><i>T</i>hank you</h2><p id="thanksText"></p><button class="link" id="again">Send another RSVP</button></div>
   <p class="ask">Questions? <a href="tel:+16463014812">Call</a> or <a href="sms:+16463014812">text</a> Abid at <a class="no" href="tel:+16463014812">+1 (646) 301-4812</a></p>
+  <a class="next" href="#end" aria-label="Next page"></a>
 </section>
 <section id="end">
   <h2><i>C</i>ountdown</h2>
@@ -156,18 +193,19 @@ h2 i,.sign i{font-style:normal}
   <p>We look forward to celebrating with you</p>
   <p class="sign"><i>A</i>bid &amp; <i>S</i>umbal</p>
   <img class="divider" src="img/divider.webp" alt="">
+  <button class="link" id="replay">Replay opening</button>
 </section>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cover=$('cover'),main=document.querySelector('main');
-const shut=v=>{cover.classList.toggle('gone',!v);document.body.classList.toggle('shut',v);main.inert=v;cover.inert=!v};
+const shut=v=>{cover.classList.toggle('gone',!v);main.inert=v;cover.inert=!v};
 shut(true);
 $('seal').onclick=$('open').onclick=()=>shut(false);
-$('replay').onclick=()=>{scrollTo({top:0,behavior:'instant'});shut(true);$('open').focus()};
+$('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});shut(true);$('open').focus()};
 const foil=$('foil'),g=foil.getContext('2d',{willReadFrequently:true}),css=getComputedStyle(document.documentElement);
-let done=false,last=null,touched=false;
+let taps=0,done=false,last=null,touched=false;
 $('under').setAttribute('aria-hidden','true');
 const rose=new Image();rose.onload=()=>paint();rose.src='img/rose-line.webp';
 function paint(){
@@ -182,18 +220,18 @@ function paint(){
   g.fillStyle='#2f3a2a';g.textAlign='center';g.font=(b?'27px ':n==='Imperial'?'46px ':'40px ')+n;g.fillText(b?'SCRATCH HERE':'Scratch here',w/2,h-46);
 }
 function reveal(){
-  if(done)return;done=true;foil.classList.add('off');$('under').removeAttribute('aria-hidden');$('reveal').hidden=true;
+  if(done)return;done=true;$('date').classList.add('done');foil.classList.add('off');$('under').removeAttribute('aria-hidden');$('reveal').hidden=true;
   if(!calm)for(let i=0;i<30;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}vw;background:${['#f3dcec','#e6c3dc','#f9ecf4','#c9d3bf'][i%4]};--dx:${Math.random()*160-80}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;p.onanimationend=()=>p.remove();document.body.append(p)}
 }
 const at=e=>{const b=foil.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 function rub(e){if(!last||done)return;const p=at(e);g.globalCompositeOperation='destination-out';g.strokeStyle='#000';g.lineWidth=52;g.lineCap='round';g.beginPath();g.moveTo(...last);g.lineTo(p[0]+.1,p[1]);g.stroke();last=p}
-foil.onpointerdown=e=>{touched=true;foil.setPointerCapture(e.pointerId);last=at(e);rub(e)};
-foil.onpointermove=rub;
+foil.onpointerdown=e=>{touched=true;foil.setPointerCapture(e.pointerId);last=at(e);from=last;far=0;rub(e)};let from,far=0;
+foil.onpointermove=e=>{if(last){const p=at(e);far=Math.max(far,Math.hypot(p[0]-from[0],p[1]-from[1]))}rub(e)};
 foil.onpointerup=foil.onpointercancel=()=>{
-  last=null;if(done)return;
+  last=null;if(done)return;if(far<6){if(++taps>1)reveal();return}
   const a=g.getImageData(0,0,foil.width,foil.height).data;let n=0,c=0;
   for(let i=3;i<a.length;i+=160){n++;if(a[i]<40)c++}
-  if(c/n>.4)reveal();
+  if(c/n>.33)reveal();
 };
 $('reveal').onclick=reveal;
 
@@ -216,11 +254,18 @@ form.onsubmit=async e=>{
       'entry.836400065':yes?$('guests').value.replace(/\s*\n\s*/g,', ').trim():'',
     })});
     $('thanksText').textContent=yes?'Your RSVP has been sent. We can’t wait to celebrate with you.':'Your RSVP has been sent. You will be missed.';
-    form.reset();party();msg.textContent='';form.hidden=true;$('thanks').hidden=false;$('thanks').focus();
+    form.reset();party();msg.textContent='';form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
   }catch{msg.textContent='Your RSVP did not go through. Please check your connection and try again.'}
   $('send').disabled=false;
 };
 $('again').onclick=()=>{$('thanks').hidden=true;form.hidden=false;$('who').focus()};
+
+/* pages fade in on arrival; snapping pauses while a guest is typing */
+const seen=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{root:main,threshold:.35});
+document.querySelectorAll('main>section').forEach(e=>seen.observe(e));
+let rest;const field=e=>e.target.matches('input[type=text],textarea');
+form.addEventListener('focusin',e=>{if(field(e)){clearTimeout(rest);main.classList.add('free')}});
+form.addEventListener('focusout',e=>{if(field(e))rest=setTimeout(()=>main.classList.remove('free'),500)});
 
 /* Countdown to 6:00 PM New York time */
 const end=Date.parse('2027-03-27T18:00:00-04:00'),cells=document.querySelectorAll('#clock b');
