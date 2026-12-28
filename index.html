@@ -63,7 +63,7 @@ h2 i,.sign i{font-style:normal}
 @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(620deg)}}
 .frame{position:relative;width:min(100%,400px);aspect-ratio:340/500;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 44px}
 .frame>*{position:relative}
-.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#border{fill:none;stroke:var(--green)}.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .frame .tl,.frame .br{position:absolute;pointer-events:none}
 .frame .tl{width:52%;left:-6%;top:-5%}.frame .br{width:52%;right:-6%;bottom:-5%}
 .frame .place{font-size:1.22em;line-height:1.3;margin:12px 0 4px;color:var(--plum)}
@@ -111,14 +111,19 @@ main>section>*{max-width:100%}
 .next{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:48px;min-height:46px;padding:0 14px 6px;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:17px;line-height:1.3}
 .next::after{content:"";width:10px;height:10px;margin-top:1px;border:solid var(--green);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 main #invite{height:100%;padding:0 0 56px;justify-content:flex-start}
-.card{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;width:min(100vw,calc((100vh - 56px)*.7145));width:min(100vw,calc((100dvh - 56px)*.7145));min-height:0}
-.card img{display:block;width:100%;height:auto;flex:none}
-.card .mid{flex:0 1 auto;height:36vw;min-height:0;margin:-1px 0}
+.card{display:block;flex:none;height:auto;margin:auto 0;width:min(100vw,calc((100vh - 56px)*.7145));width:min(100vw,calc((100dvh - 56px)*.7145))}
 main .scratch{margin:0}
-@media(min-aspect-ratio:7/10){.card .mid{display:none}}
-#date .next{opacity:0;pointer-events:none;transition:opacity .8s 1s}#date.done .next{opacity:1;pointer-events:auto}
-#reveal{margin-top:14px}#reveal[hidden]{display:inline-block!important;visibility:hidden}
-main .frame{width:min(100%,400px,calc((100vh - 130px)*.68));width:min(100%,400px,calc((100dvh - 130px)*.68));padding:0 26px}
+#reveal{margin-top:6px}#reveal[hidden]{display:inline-block!important;visibility:hidden}
+main #date{padding:14px 14px 54px}
+main .frame{flex:1 1 0;width:min(100%,430px);max-height:700px;margin:auto;aspect-ratio:auto;padding:58px 34px 26px;justify-content:center}
+.frame .tl{width:41%!important;left:-6px!important;top:-6px!important}.frame .br{width:41%!important;right:-6px!important;bottom:-6px!important}
+#date h2{font-size:50px;line-height:1.1}#date h2.venue{font-size:44px;margin-top:6px}
+#date .scratch{width:min(100%,290px);height:178px;margin:12px 0 0}
+#date .under{font-size:13px}#date .row{gap:8px;padding:0 10px;margin:7px 0}#date .row span{min-width:0;font-size:12px;letter-spacing:.09em}#date .row strong{font-size:62px}
+#date .place{margin:4px 0 0}#date .addr{font-size:15px;white-space:nowrap}
+#date .btn{min-height:46px;padding:10px 20px;margin-top:12px;font-size:17px;background:var(--bg)!important}#date .btn:hover{background:#40573a!important}
+#end .when{margin-bottom:22px;color:var(--plum)}
+@media(min-height:740px){#date h2{font-size:56px}#date .scratch{height:215px}#date h2.venue{margin-top:14px}}
 .divider{width:min(82%,330px);margin-bottom:12px}#end .divider{margin:26px auto 10px}
 #rsvp h2.abbr{font-size:40px;margin-bottom:0}
 #form,#thanks{width:100%;margin-top:16px}
@@ -129,11 +134,13 @@ main .frame{width:min(100%,400px,calc((100vh - 130px)*.68));width:min(100%,400px
 .pick{margin-top:4px}.pick label{min-height:48px}
 #msg{min-height:0;margin-top:6px}
 .ask{margin-top:4px;font-size:15px;text-wrap:wrap}.ask a{padding:3px 1px}.ask .no{display:inline-block;font-size:15px;letter-spacing:0;white-space:nowrap}
-#rsvp{padding-bottom:40px}#rsvp .next{min-height:30px;bottom:2px}
+#rsvp{padding-bottom:54px}#rsvp .next{bottom:2px}
 #clock{width:100%;margin-bottom:36px}
 @media(min-height:800px){#form textarea{height:120px}#form>label,#form fieldset{margin-bottom:20px}#rsvp h2.abbr{font-size:46px}}
-@media(max-height:730px){#rsvp{padding:10px max(20px,calc(50vw - 296px)) 30px}#rsvp .divider{width:210px;margin-bottom:4px}#rsvp h2.abbr{font-size:32px}#rsvp>p{font-size:16px}#form,#thanks{margin-top:8px}#form>label,#form fieldset{margin-bottom:9px}#form input[type=text]{min-height:42px;padding:6px 12px}#form textarea{min-height:64px;height:64px}.pick label{min-height:44px}#send{min-height:46px;padding:9px}#msg{margin-top:2px}}
-@media(max-height:630px){#rsvp .divider{display:none}#date h2{font-size:52px}main .scratch{height:300px}}
+@media(max-height:730px){#rsvp{padding:10px max(20px,calc(50vw - 296px)) 50px}#rsvp .divider{width:210px;margin-bottom:4px}#rsvp h2.abbr{font-size:32px}#rsvp>p{font-size:16px}#form,#thanks{margin-top:8px}#form>label,#form fieldset{margin-bottom:9px}#form input[type=text]{min-height:42px;padding:6px 12px}#form textarea{min-height:64px;height:64px}.pick label{min-height:44px}#send{min-height:46px;padding:9px}#msg{margin-top:2px}}
+@media(max-height:630px){#rsvp .divider{display:none}#date h2{font-size:44px}#date h2.venue{font-size:38px;margin-top:0}#date .scratch{height:150px;margin-top:8px}#date .row strong{font-size:54px}#reveal{margin-top:0}#date .btn{margin-top:8px}main .frame{padding-top:50px;padding-bottom:20px}}
+main .sign{font-size:min(52px,13.2vw)}
+@media(max-height:680px){#end{padding-bottom:20px}#clock{margin-bottom:22px}#end .when{margin-bottom:14px}#end .divider{margin:14px auto 4px}}
 @media(max-height:520px){main{scroll-snap-type:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -141,34 +148,29 @@ main .frame{width:min(100%,400px,calc((100vh - 130px)*.68));width:min(100%,400px
 <body>
 <div id="cover" role="dialog" aria-label="Invitation">
   <div class="door"><img src="img/bouquet-top.webp" alt=""></div><div class="door"><img src="img/bouquet-bottom.webp" alt=""></div>
-  <div class="front"><p>You are cordially invited</p><button class="seal" id="seal" aria-label="Open the invitation">A<span>&amp;</span>S</button><button class="btn" id="open">Tap to open</button></div>
+  <div class="front"><p>You are cordially invited</p><button class="seal" id="seal" aria-label="Open the invitation">A<span>&amp;</span>S</button></div>
 </div>
 <main>
 <section id="invite">
-  <div class="card" role="img" aria-label="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY."><img src="img/card-top.webp" width="1429" height="1035" alt=""><img class="mid" src="img/card-middle.png" alt=""><img src="img/card-bottom.webp" width="1429" height="965" alt=""></div>
+  <img class="card" src="img/invitation.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY.">
   <a class="next" href="#date">Reveal the date</a>
 </section>
 <section id="date">
-  <h2><i>S</i>ave the <i>D</i>ate</h2>
-  <p>Scratch the card to reveal the date</p>
-  <div class="scratch">
-    <div class="under" id="under"><span>2027</span><div class="row"><span>Saturday</span><strong>27</strong><span>March</span></div><span>6 PM to 11 PM</span></div>
-    <canvas id="foil" aria-hidden="true"></canvas>
-  </div>
-  <button class="link" id="reveal">Reveal without scratching</button>
-  <a class="next" href="#venue" aria-label="Next page"></a>
-</section>
-<section id="venue">
   <div class="frame">
-    <svg class="fa" viewBox="0 0 340 500" fill="none" stroke="#5b7850" stroke-linecap="round"><path stroke-width="1.6" d="M170 6H308.00A26 26 0 0 0 334 32.00V390M6 110V468.00A26 26 0 0 1 32.00 494H170"/><path stroke-width=".8" d="M170 13H301.75A33 33 0 0 0 327 38.25V390M13 110V461.75A33 33 0 0 1 38.25 487H170"/></svg><svg class="fb" viewBox="0 0 340 500" fill="none" stroke="#5b7850" stroke-linecap="round"><path stroke-width="1.6" d="M5 495V170A165 165 0 0 1 335 170V495Z"/><path stroke-width=".8" d="M12 488V170A158 158 0 0 1 328 170V488Z"/><path stroke-dasharray=".1 6" stroke-width="2" d="M20 480V170A150 150 0 0 1 320 170V480Z"/></svg><svg class="fc" viewBox="0 0 340 510" fill="none" stroke="#5b7850" stroke-linecap="round"><ellipse cx="170" cy="255" rx="164" ry="238" stroke-width="1.6"/><ellipse cx="170" cy="255" rx="156" ry="230" stroke-width=".8"/><g transform="translate(170 16)scale(1 1)"><path d="M0 0C-10 -14 -32 -12 -34 0C-35 8 -24 9 -23 1M0 0C10 -14 32 -12 34 0C35 8 24 9 23 1M-34 0C-46 -4 -58 -2 -66 0M34 0C46 -4 58 -2 66 0M0 -4C-7 -12 -5 -20 0 -26C5 -20 7 -12 0 -4Z"/></g><g transform="translate(170 494)scale(1 -1)"><path d="M0 0C-10 -14 -32 -12 -34 0C-35 8 -24 9 -23 1M0 0C10 -14 32 -12 34 0C35 8 24 9 23 1M-34 0C-46 -4 -58 -2 -66 0M34 0C46 -4 58 -2 66 0M0 -4C-7 -12 -5 -20 0 -26C5 -20 7 -12 0 -4Z"/></g></svg>
+    <svg id="border" aria-hidden="true"><path/><path/></svg>
     <img class="tl" src="img/bouquet-top.webp" alt=""><img class="br" src="img/bouquet-bottom.webp" alt="">
-    <h2><i>T</i>he <i>V</i>enue</h2>
+    <h2><i>S</i>ave the <i>D</i>ate</h2>
+    <div class="scratch">
+      <div class="under" id="under"><span>2027</span><div class="row"><span>Saturday</span><strong>27</strong><span>March</span></div><span>6 PM to 11 PM</span></div>
+      <canvas id="foil" aria-hidden="true"></canvas>
+    </div>
+    <button class="link" id="reveal">Reveal without scratching</button>
+    <h2 class="venue">The Venue</h2>
     <p class="place">Terrace on the Park</p>
-    <p>52-11 111th Street<br>Corona, NY 11368</p>
-    <p class="when">Saturday, March 27, 2027<br>6:00 PM to 11:00 PM</p>
-    <a class="btn" style="background:var(--bg);color:var(--ink)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terrace%20on%20the%20Park%2C%2052-11%20111th%20Street%2C%20Corona%2C%20NY%2011368">Open in Google Maps</a>
+    <p class="addr">52-11 111th Street, Corona, NY 11368</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terrace%20on%20the%20Park%2C%2052-11%20111th%20Street%2C%20Corona%2C%20NY%2011368">Open in Google Maps</a>
   </div>
-  <a class="next" href="#rsvp" aria-label="Next page"></a>
+  <a class="next" href="#rsvp">Continue to RSVP</a>
 </section>
 <section id="rsvp">
   <img class="divider" src="img/divider.webp" alt="">
@@ -185,11 +187,12 @@ main .frame{width:min(100%,400px,calc((100vh - 130px)*.68));width:min(100%,400px
   </form>
   <div id="thanks" tabindex="-1" hidden><h2><i>T</i>hank you</h2><p id="thanksText"></p><button class="link" id="again">Send another RSVP</button></div>
   <p class="ask">Questions? <a href="tel:+16463014812">Call</a> or <a href="sms:+16463014812">text</a> Abid at <a class="no" href="tel:+16463014812">+1 (646) 301-4812</a></p>
-  <a class="next" href="#end" aria-label="Next page"></a>
+  <a class="next" href="#end">See the countdown</a>
 </section>
 <section id="end">
   <h2><i>C</i>ountdown</h2>
   <div id="clock"><div><b>0</b>days</div><div><b>0</b>hours</div><div><b>0</b>minutes</div><div><b>0</b>seconds</div></div>
+  <p class="when">Saturday, March 27, 2027<br>6:00 PM to 11:00 PM</p>
   <p>We look forward to celebrating with you</p>
   <p class="sign"><i>A</i>bid &amp; <i>S</i>umbal</p>
   <img class="divider" src="img/divider.webp" alt="">
@@ -202,8 +205,12 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const cover=$('cover'),main=document.querySelector('main');
 const shut=v=>{cover.classList.toggle('gone',!v);main.inert=v;cover.inert=!v};
 shut(true);
-$('seal').onclick=$('open').onclick=()=>shut(false);
-$('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});shut(true);$('open').focus()};
+/* the doors open by themselves; a tap, swipe, scroll or key opens them sooner */
+let auto;const open=()=>{clearTimeout(auto);shut(false)},wait=()=>{clearTimeout(auto);auto=setTimeout(open,2200)};
+cover.onclick=open;for(const e of['wheel','touchmove'])cover.addEventListener(e,open,{passive:true});
+addEventListener('keydown',()=>{if(!cover.classList.contains('gone'))open()});
+Promise.race([new Promise(f=>document.readyState==='complete'?f():addEventListener('load',f)),new Promise(f=>setTimeout(f,3500))]).then(wait);
+$('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});shut(true);wait()};
 const foil=$('foil'),g=foil.getContext('2d',{willReadFrequently:true}),css=getComputedStyle(document.documentElement);
 let taps=0,done=false,last=null,touched=false;
 $('under').setAttribute('aria-hidden','true');
@@ -215,9 +222,9 @@ function paint(){
   const f=g.createLinearGradient(0,0,w,h);
   [[0,'#ead3e4'],[.45,'#f8edf4'],[1,'#d9dfd0']].forEach(a=>f.addColorStop(...a));
   g.fillStyle=f;g.fillRect(0,0,w,h);
-  if(rose.width){g.globalCompositeOperation='multiply';g.drawImage(rose,w/2-54,28,108,108*rose.height/rose.width);g.globalCompositeOperation='source-over'}
+  if(rose.width){g.globalCompositeOperation='multiply';const q=h*.6;g.drawImage(rose,w/2-q*rose.width/rose.height/2,h*.06,q*rose.width/rose.height,q);g.globalCompositeOperation='source-over'}
   const b=document.documentElement.dataset.v==='b',n=css.getPropertyValue('--head').trim();
-  g.fillStyle='#2f3a2a';g.textAlign='center';g.font=(b?'27px ':n==='Imperial'?'46px ':'40px ')+n;g.fillText(b?'SCRATCH HERE':'Scratch here',w/2,h-46);
+  g.fillStyle='#2f3a2a';g.textAlign='center';g.font=(b?'27px ':n==='Imperial'?'46px ':'34px ')+n;g.fillText(b?'SCRATCH HERE':'Scratch here',w/2,h*.88);
 }
 function reveal(){
   if(done)return;done=true;$('date').classList.add('done');foil.classList.add('off');$('under').removeAttribute('aria-hidden');$('reveal').hidden=true;
@@ -259,6 +266,13 @@ form.onsubmit=async e=>{
   $('send').disabled=false;
 };
 $('again').onclick=()=>{$('thanks').hidden=true;form.hidden=false;$('who').focus()};
+
+/* venue border: two L-shaped double lines sized to the frame, stopping clear of the flowers */
+const frame=document.querySelector('.frame'),svg=$('border');
+const border=()=>{const w=frame.clientWidth,h=frame.clientHeight,fx=w*.41+6,fy=w*.41*.672+6;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  [[7,26,1.6],[14,33,.8]].forEach(([o,R,t],i)=>{const e=7+Math.sqrt(R*R-(o-7)**2),p=svg.children[i];p.setAttribute('stroke-width',t);
+    p.setAttribute('d',`M${fx} ${o}H${w-e}A${R} ${R} 0 0 0 ${w-o} ${e}V${h-fy}M${o} ${fy}V${h-e}A${R} ${R} 0 0 1 ${e} ${h-o}H${w-fx}`)})};
+new ResizeObserver(border).observe(frame);border();
 
 /* pages fade in on arrival; snapping pauses while a guest is typing */
 const seen=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{root:main,threshold:.35});
