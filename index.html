@@ -44,9 +44,9 @@ h2 i,.sign i{font-style:normal}
 :focus-visible{outline:3px solid #8a5f9c;outline-offset:3px}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:10;overflow:hidden;perspective:1600px}
-#cover.gone{visibility:hidden;pointer-events:none;transition:visibility 0s 3.2s}
+#cover.gone{visibility:hidden;pointer-events:none;transition:visibility 0s 5s}
 #cover.reset,#cover.reset *{transition:none!important}
-.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;transition:transform 3.2s cubic-bezier(.08,.38,.7,.9);backface-visibility:hidden}
+.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;transition:transform 5s cubic-bezier(.08,.38,.7,.9);backface-visibility:hidden}
 .door+.door{inset:0 0 0 50%;background:linear-gradient(270deg,var(--bg) 94%,#f1eeed);transform-origin:right}
 .door img{position:absolute;top:0;left:0;width:min(47vw,360px)}
 .door+.door img{top:auto;left:auto;bottom:0;right:0}
@@ -147,6 +147,20 @@ main .frame{flex:1 1 0;width:min(100%,430px);max-height:700px;margin:auto;aspect
 main .sign{font-size:min(52px,13.2vw)}
 @media(max-height:680px){#end{padding-bottom:20px}#clock{margin-bottom:22px}#end .when{margin-bottom:14px}#end .divider{margin:14px auto 4px}}
 @media(max-height:520px){main{scroll-snap-type:none}}
+/* date and venue: two matching cards that share the space between title and map link */
+main .frame{--room:calc(min(700px,100dvh - 68px) - 226px);padding:46px 30px 30px;justify-content:space-between}
+main #date .frame .tl,main #date .frame .br{width:33%!important}
+#date h2,main #date h2{font-size:48px;line-height:1.1}
+#date .scratch,main #date .scratch{width:min(100%,290px);height:calc(var(--room)*.4);margin:6px 0 0}
+#date #reveal{font-size:16px;min-height:34px;padding:4px 10px;margin:4px 0 0}
+.frame>svg.spot{position:relative;inset:auto;display:block;height:calc(var(--room)*.56);width:min(100%,290px);flex:none}
+.frame>svg.s1{width:min(100% + 12px,302px);max-width:none;margin:0 -6px}
+.spot .ad{font:400 14.500px Gilda;fill:#2f3a2a;text-anchor:middle;letter-spacing:.02em}.spot .cap{font-family:Gilda;fill:#2f3a2a}
+#date .btn,main #date .btn{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 11px;margin:0;font-size:13.500px;border-color:#a9b8a0}
+#date .btn::before{content:"";position:absolute;inset:-7px}
+#date .btn svg{width:11px;height:14px;fill:none;stroke:currentColor;stroke-width:1.300}
+@media(min-height:740px){#date h2,main #date h2{font-size:54px}}
+@media(max-height:630px){main .frame{padding:40px 30px 24px}#date h2,main #date h2{font-size:42px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -169,10 +183,11 @@ main .sign{font-size:min(52px,13.2vw)}
       <canvas id="foil" aria-hidden="true"></canvas>
     </div>
     <button class="link" id="reveal">Reveal without scratching</button>
-    <h2 class="venue">The Venue</h2>
-    <p class="place">Terrace on the Park</p>
-    <p class="addr">52-11 111th Street, Corona, NY 11368</p>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terrace%20on%20the%20Park%2C%2052-11%20111th%20Street%2C%20Corona%2C%20NY%2011368">Open in Google Maps</a>
+    <svg class="spot s3" viewBox="0 0 250 222" role="img" aria-label="Terrace on the Park, 52-11 111th Street, Corona, NY 11368"><path d="M.5 221.500V125A124.500 124.500 0 0 1 249.500 125V221.500Z" fill="none" stroke="#a9b8a0"/><path d="M6 216V125A119 119 0 0 1 244 125V216Z" fill="none" stroke="#5b7850" stroke-width="1.100"/>
+<path id="arc" d="M31 123A94 94 0 0 1 219 123" fill="none"/><text class="cap" font-size="18" letter-spacing="2.600" text-anchor="middle"><textPath href="#arc" startOffset="50%">TERRACE ON THE PARK</textPath></text>
+<clipPath id="win"><path d="M43 164V123A82 82 0 0 1 207 123V164Z"/></clipPath><g clip-path="url(#win)"><g transform="translate(33 58)scale(0.92)"><g fill="none" stroke="#40573a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"><path d="M2 112V86H15V112" fill="#f1f4ee" stroke-width="1"/><path d="M24 112V68H36V112" fill="#f1f4ee" stroke-width="1"/><path d="M80 112V66H91V112" fill="#f1f4ee" stroke-width="1"/><path d="M112 112V72H124V112" fill="#f1f4ee" stroke-width="1"/><path d="M150 112V60H161V112" fill="#f1f4ee" stroke-width="1"/><path d="M186 112V82H199V112" fill="#f1f4ee" stroke-width="1"/><path d="M12 112V78H26V112" fill="#fff" stroke-width="1"/><path d="M16.7 83V104 M21.3 83V104" fill="none" stroke-width="0.55"/><path d="M172 112V72H188V112" fill="#fff" stroke-width="1"/><path d="M177.3 77V104 M182.7 77V104" fill="none" stroke-width="0.55"/><path d="M96 112V82H110V112" fill="#fff" stroke-width="1"/><path d="M100.7 87V104 M105.3 87V104" fill="none" stroke-width="0.55"/><path d="M52 112V62H55V50H58V38H61V31H64L66 24V10V24L68 31H71V38H74V50H77V62H80V112" fill="#fff" stroke-width="1"/><path d="M60 60V106M66 40V106M72 60V106" fill="none" stroke-width="0.55"/><path d="M124 112V56H142V112" fill="#fff" stroke-width="1"/><path d="M124 56C125 44 130 38 133 24C136 38 141 44 142 56Z" fill="#e6ece1" stroke-width="1"/><path d="M133 24V13M127.500 56C128 49 131 45 133 39C135 45 138 49 138.500 56" fill="none" stroke-width="0.7"/><path d="M129 62V106M133 62V106M137 62V106" fill="none" stroke-width="0.55"/><path d="M158 112V72L161 40H171L174 72V112" fill="#fff" stroke-width="1"/><path d="M166 40V20M161 40L166 112M171 40L166 112" fill="none" stroke-width="0.7"/><path d="M34 112V82H52V112" fill="#fff" stroke-width="1"/><path d="M38.5 87V104 M43.0 87V104 M47.5 87V104" fill="none" stroke-width="0.55"/><circle cx="8" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><circle cx="20" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="31" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><circle cx="44" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="57" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><circle cx="70" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="130" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="143" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><circle cx="156" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="169" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><circle cx="181" cy="108" r="5" fill="#f3e3ee" stroke-width=".8"/><circle cx="193" cy="107" r="6" fill="#dfe6d9" stroke-width=".8"/><g transform="translate(100 0)"><path d="M-7 112L-2.500 103H2.500L7 112Z" fill="#fff"/><circle cy="88" r="15.500" fill="#fff"/><g stroke-width=".7"><ellipse cy="88" rx="6" ry="15.500"/><ellipse cy="88" rx="11.500" ry="15.500"/><path d="M0 72.500V103.500M-15.500 88H15.500M-13.500 80.500H13.500M-13.500 95.500H13.500"/></g><ellipse cy="88" rx="20" ry="5" transform="rotate(-20 0 88)" stroke-width=".7"/></g><path d="M-4 112H204"/></g></g></g><path d="M43 164V123A82 82 0 0 1 207 123V164Z" fill="none" stroke="#5b7850" stroke-width="1.100"/><path d="M38 164H212" fill="none" stroke="#5b7850" stroke-width="1.600"/>
+<text x="125" y="184" class="ad">52-11 111th Street</text><text x="125" y="202" class="ad">Corona, NY 11368</text></svg>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Terrace%20on%20the%20Park%2C%2052-11%20111th%20Street%2C%20Corona%2C%20NY%2011368"><svg viewBox="0 0 11 14" aria-hidden="true"><path d="M5.500 13C2.500 9.500 1 7.300 1 5.200A4.500 4.500 0 0 1 10 5.200C10 7.300 8.500 9.500 5.500 13Z"/><circle cx="5.500" cy="5.200" r="1.500"/></svg>Open in Google Maps</a>
   </div>
   <a class="next" href="#rsvp">Continue to RSVP</a>
 </section>
@@ -226,7 +241,7 @@ function paint(){
   g.fillStyle=f;g.fillRect(0,0,w,h);
   if(rose.width){g.globalCompositeOperation='multiply';const q=h*.6;g.drawImage(rose,w/2-q*rose.width/rose.height/2,h*.06,q*rose.width/rose.height,q);g.globalCompositeOperation='source-over'}
   const b=document.documentElement.dataset.v==='b',n=css.getPropertyValue('--head').trim();
-  g.fillStyle='#2f3a2a';g.textAlign='center';g.font=(b?'27px ':n==='Imperial'?'46px ':'34px ')+n;g.fillText(b?'SCRATCH HERE':'Scratch here',w/2,h*.88);
+  g.fillStyle='#2f3a2a';g.textAlign='center';g.font=(b?'27px ':n==='Imperial'?'46px ':'25px ')+n;g.fillText(b?'SCRATCH HERE':'Scratch here',w/2,h*.88);
 }
 function reveal(){
   if(done)return;done=true;$('date').classList.add('done');foil.classList.add('off');$('under').removeAttribute('aria-hidden');$('reveal').hidden=true;
@@ -271,7 +286,7 @@ $('again').onclick=()=>{$('thanks').hidden=true;form.hidden=false;$('who').focus
 
 /* venue border: two L-shaped double lines sized to the frame, stopping clear of the flowers */
 const frame=document.querySelector('.frame'),svg=$('border');
-const border=()=>{const w=frame.clientWidth,h=frame.clientHeight,fx=w*.41+6,fy=w*.41*.672+6;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const border=()=>{const w=frame.clientWidth,h=frame.clientHeight,fx=w*.33+8,fy=w*.33*.672+8;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   [[7,26,1.6],[14,33,.8]].forEach(([o,R,t],i)=>{const e=7+Math.sqrt(R*R-(o-7)**2),p=svg.children[i];p.setAttribute('stroke-width',t);
     p.setAttribute('d',`M${fx} ${o}H${w-e}A${R} ${R} 0 0 0 ${w-o} ${e}V${h-fy}M${o} ${fy}V${h-e}A${R} ${R} 0 0 1 ${e} ${h-o}H${w-fx}`)})};
 new ResizeObserver(border).observe(frame);border();
