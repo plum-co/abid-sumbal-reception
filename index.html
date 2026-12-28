@@ -15,6 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" as="image" href="img/invitation-2.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/bouquet-top.webp">
+<link rel="preload" as="image" href="img/bouquet-bottom.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/pinyon-script.woff2" crossorigin>
 <meta name="theme-color" content="#ffffff">
 <style>
 @font-face{font-family:Pinyon;src:url(fonts/pinyon-script.woff2)}
@@ -40,15 +44,16 @@ h2 i,.sign i{font-style:normal}
 :focus-visible{outline:3px solid #8a5f9c;outline-offset:3px}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:10;overflow:hidden;perspective:1600px}
-#cover.gone{visibility:hidden;transition:visibility 0s 1.7s}
-.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,.05,.25,1);backface-visibility:hidden}
+#cover.gone{visibility:hidden;pointer-events:none;transition:visibility 0s 3.2s}
+#cover.reset,#cover.reset *{transition:none!important}
+.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;transition:transform 3.2s cubic-bezier(.08,.38,.7,.9);backface-visibility:hidden}
 .door+.door{inset:0 0 0 50%;background:linear-gradient(270deg,var(--bg) 94%,#f1eeed);transform-origin:right}
 .door img{position:absolute;top:0;left:0;width:min(47vw,360px)}
 .door+.door img{top:auto;left:auto;bottom:0;right:0}
 #cover.gone .door{transform:rotateY(-104deg)}#cover.gone .door+.door{transform:rotateY(104deg)}
-.front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .45s}
-#cover.gone .front{opacity:0}
-.seal{width:158px;height:158px;border:1px solid var(--green);border-radius:50%;padding:0;cursor:pointer;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--line);font:400 50px/1 Pinyon;white-space:nowrap;padding-right:14px}
+.front{position:absolute;top:0;bottom:0;left:0;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.door+.door .front{left:auto;right:0}
+.seal{width:158px;height:158px;border:1px solid var(--green);border-radius:50%;padding:0;display:grid;grid-auto-flow:column;place-content:center;align-items:center;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--line);font:400 50px/1 Pinyon;white-space:nowrap;padding-right:14px}
 .seal span{font-size:32px;color:var(--green);margin:0 2px 0 8px}
 #date>p{margin:8px 0 26px}
 .scratch{position:relative;-webkit-user-select:none;user-select:none;width:min(100%,350px);height:330px;margin:auto;overflow:hidden;border:1px solid var(--green);outline:1px solid var(--line);outline-offset:5px}
@@ -146,13 +151,12 @@ main .sign{font-size:min(52px,13.2vw)}
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div id="cover" role="dialog" aria-label="Invitation">
-  <div class="door"><img src="img/bouquet-top.webp" alt=""></div><div class="door"><img src="img/bouquet-bottom.webp" alt=""></div>
-  <div class="front"><p>You are cordially invited</p><button class="seal" id="seal" aria-label="Open the invitation">A<span>&amp;</span>S</button></div>
+<div id="cover" aria-hidden="true">
+  <div class="door"><img src="img/bouquet-top.webp" alt=""><div class="front"><p>You are cordially invited</p><div class="seal">A<span>&amp;</span>S</div></div></div><div class="door"><img src="img/bouquet-bottom.webp" alt=""><div class="front"><p>You are cordially invited</p><div class="seal">A<span>&amp;</span>S</div></div></div>
 </div>
 <main>
 <section id="invite">
-  <img class="card" src="img/invitation.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY.">
+  <img class="card" src="img/invitation-2.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY.">
   <a class="next" href="#date">Reveal the date</a>
 </section>
 <section id="date">
@@ -205,12 +209,10 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const cover=$('cover'),main=document.querySelector('main');
 const shut=v=>{cover.classList.toggle('gone',!v);main.inert=v;cover.inert=!v};
 shut(true);
-/* the doors open by themselves; a tap, swipe, scroll or key opens them sooner */
-let auto;const open=()=>{clearTimeout(auto);shut(false)},wait=()=>{clearTimeout(auto);auto=setTimeout(open,2200)};
-cover.onclick=open;for(const e of['wheel','touchmove'])cover.addEventListener(e,open,{passive:true});
-addEventListener('keydown',()=>{if(!cover.classList.contains('gone'))open()});
-Promise.race([new Promise(f=>document.readyState==='complete'?f():addEventListener('load',f)),new Promise(f=>setTimeout(f,3500))]).then(wait);
-$('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});shut(true);wait()};
+/* the doors start opening on the first frame and swing slowly; the picture is already behind them */
+const open=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>shut(false)));
+open();
+$('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});cover.classList.add('reset');shut(true);cover.offsetWidth;cover.classList.remove('reset');open()};
 const foil=$('foil'),g=foil.getContext('2d',{willReadFrequently:true}),css=getComputedStyle(document.documentElement);
 let taps=0,done=false,last=null,touched=false;
 $('under').setAttribute('aria-hidden','true');
