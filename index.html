@@ -44,16 +44,13 @@ h2 i,.sign i{font-style:normal}
 :focus-visible{outline:3px solid #8a5f9c;outline-offset:3px}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:10;overflow:hidden;perspective:1600px}
-#cover.gone{visibility:hidden;pointer-events:none;transition:visibility 0s 7s}
+#cover.gone{visibility:hidden;pointer-events:none;transition:visibility 0s 5s}
 #cover.reset,#cover.reset *{transition:none!important}
-.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;backface-visibility:hidden}
+.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:linear-gradient(90deg,var(--bg) 94%,#f1eeed);transform-origin:left;transition:transform 5s cubic-bezier(.08,.38,.7,.9);backface-visibility:hidden}
 .door+.door{inset:0 0 0 50%;background:linear-gradient(270deg,var(--bg) 94%,#f1eeed);transform-origin:right}
 .door img{position:absolute;top:0;left:0;width:min(47vw,360px)}
 .door+.door img{top:auto;left:auto;bottom:0;right:0}
-/* the gap between the doors widens evenly for the full 7 seconds */
-#cover.gone .door{animation:openL 7s linear both}#cover.gone .door+.door{animation-name:openR}
-@keyframes openL{0.00%{transform:rotateY(-0.00deg)}4.17%{transform:rotateY(-17.53deg)}8.33%{transform:rotateY(-24.84deg)}12.50%{transform:rotateY(-30.47deg)}16.67%{transform:rotateY(-35.25deg)}20.83%{transform:rotateY(-39.48deg)}25.00%{transform:rotateY(-43.32deg)}29.17%{transform:rotateY(-46.88deg)}33.33%{transform:rotateY(-50.21deg)}37.50%{transform:rotateY(-53.35deg)}41.67%{transform:rotateY(-56.35deg)}45.83%{transform:rotateY(-59.21deg)}50.00%{transform:rotateY(-61.97deg)}54.17%{transform:rotateY(-64.62deg)}58.33%{transform:rotateY(-67.20deg)}62.50%{transform:rotateY(-69.70deg)}66.67%{transform:rotateY(-72.14deg)}70.83%{transform:rotateY(-74.52deg)}75.00%{transform:rotateY(-76.85deg)}79.17%{transform:rotateY(-79.13deg)}83.33%{transform:rotateY(-81.37deg)}87.50%{transform:rotateY(-83.58deg)}91.67%{transform:rotateY(-85.75deg)}95.83%{transform:rotateY(-87.89deg)}100.00%{transform:rotateY(-90.00deg)}}
-@keyframes openR{0.00%{transform:rotateY(0.00deg)}4.17%{transform:rotateY(17.53deg)}8.33%{transform:rotateY(24.84deg)}12.50%{transform:rotateY(30.47deg)}16.67%{transform:rotateY(35.25deg)}20.83%{transform:rotateY(39.48deg)}25.00%{transform:rotateY(43.32deg)}29.17%{transform:rotateY(46.88deg)}33.33%{transform:rotateY(50.21deg)}37.50%{transform:rotateY(53.35deg)}41.67%{transform:rotateY(56.35deg)}45.83%{transform:rotateY(59.21deg)}50.00%{transform:rotateY(61.97deg)}54.17%{transform:rotateY(64.62deg)}58.33%{transform:rotateY(67.20deg)}62.50%{transform:rotateY(69.70deg)}66.67%{transform:rotateY(72.14deg)}70.83%{transform:rotateY(74.52deg)}75.00%{transform:rotateY(76.85deg)}79.17%{transform:rotateY(79.13deg)}83.33%{transform:rotateY(81.37deg)}87.50%{transform:rotateY(83.58deg)}91.67%{transform:rotateY(85.75deg)}95.83%{transform:rotateY(87.89deg)}100.00%{transform:rotateY(90.00deg)}}
+#cover.gone .door{transform:rotateY(-104deg)}#cover.gone .door+.door{transform:rotateY(104deg)}
 .front{position:absolute;top:0;bottom:0;left:0;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
 .door+.door .front{left:auto;right:0}
 .seal{width:158px;height:158px;border:1px solid var(--green);border-radius:50%;padding:0;display:grid;grid-auto-flow:column;place-content:center;align-items:center;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--line);font:400 50px/1 Pinyon;white-space:nowrap;padding-right:14px}
@@ -164,16 +161,37 @@ main #date .frame .tl,main #date .frame .br{width:33%!important}
 #date .btn svg{width:11px;height:14px;fill:none;stroke:currentColor;stroke-width:1.300}
 @media(min-height:740px){#date h2,main #date h2{font-size:54px}}
 @media(max-height:630px){main .frame{padding:40px 30px 24px}#date h2,main #date h2{font-size:42px}}
+/* foil: a metallic gradient held inside the lettering, with a slow glint */
+:root{--foil:repeating-linear-gradient(112deg,#2b3a25 0.0px,#3f5834 26.4px,#6b8b5d 45.6px,#abc49d 60.0px,#6b8b5d 74.4px,#3f5834 93.6px,#2b3a25 120.0px)}
+.foil,main h2,main .sign,.seal{background-image:var(--foil);background-size:calc(100% + 130px) 100%;background-repeat:no-repeat;animation:glint 11s linear infinite}
+@keyframes glint{from{background-position:-129.4px 0}to{background-position:0 0}}
+main h2,main .sign{-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0 .32em;filter:drop-shadow(0 .6px .3px #2f3a2a59)}
+.card{position:relative}.card img{display:block;width:100%;height:auto}
+.card .foil{position:absolute;inset:0;-webkit-mask:url(img/names-foil.webp) 0 0/100% 100% no-repeat;mask:url(img/names-foil.webp) 0 0/100% 100% no-repeat}
+.seal{position:relative;background-color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;box-shadow:none!important}
+.seal span{color:transparent!important}
+.seal::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);border-radius:50%}
+/* last page */
+#end>*{margin-top:0;margin-bottom:0}
+#end #clock{margin:12px 0 18px}#end .leafline{display:block;width:min(66%,250px);height:auto;margin:0 0 14px;overflow:visible}
+#end .wish{line-height:1.45}#end .mono{display:block;width:clamp(112px,19.5vh,158px);height:auto;margin:12px 0 2px;overflow:visible}
+main #end .sign{font-size:min(56px,13.6vw);line-height:1.2;margin-top:22px}
+#end .day{margin-top:4px;letter-spacing:.2em;margin-right:-.2em;font-size:17px;color:var(--plum)}
+main #end .divider{width:min(76%,290px);margin:22px 0 0}#end #replay{margin-top:2px;font-size:16px}
+main #end{padding-top:14px;padding-bottom:12px}
+@media(max-height:680px){#end h2{font-size:48px}#end #clock{margin:8px 0 12px}#end #clock b{font-size:40px}#end .leafline{margin-bottom:8px}#end .wish{font-size:17px}#end .mono{margin-top:6px}main #end .sign{font-size:44px}main #end .divider{width:200px;margin-top:8px}}
+@media(max-height:620px){#end .mono{width:98px}#end #replay{min-height:36px;padding:4px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="10" y1="40" x2="62" y2="62" spreadMethod="repeat"><stop offset="0%" stop-color="#2b3a25"/><stop offset="22%" stop-color="#3f5834"/><stop offset="38%" stop-color="#6b8b5d"/><stop offset="50%" stop-color="#abc49d"/><stop offset="62%" stop-color="#6b8b5d"/><stop offset="78%" stop-color="#3f5834"/><stop offset="100%" stop-color="#2b3a25"/></linearGradient><linearGradient id="fh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="1" spreadMethod="repeat"><stop offset="0%" stop-color="#2b3a25"/><stop offset="22%" stop-color="#3f5834"/><stop offset="38%" stop-color="#6b8b5d"/><stop offset="50%" stop-color="#abc49d"/><stop offset="62%" stop-color="#6b8b5d"/><stop offset="78%" stop-color="#3f5834"/><stop offset="100%" stop-color="#2b3a25"/></linearGradient></svg>
 <div id="cover" aria-hidden="true">
-  <div class="door"><img src="img/bouquet-top.webp" alt=""><div class="front"><p>You are cordially invited</p><div class="seal">A<span>&amp;</span>S</div></div></div><div class="door"><img src="img/bouquet-bottom.webp" alt=""><div class="front"><p>You are cordially invited</p><div class="seal">A<span>&amp;</span>S</div></div></div>
+  <div class="door"><img src="img/bouquet-top.webp" alt=""><div class="front"><div class="seal">A<span>&amp;</span>S</div></div></div><div class="door"><img src="img/bouquet-bottom.webp" alt=""><div class="front"><div class="seal">A<span>&amp;</span>S</div></div></div>
 </div>
 <main>
 <section id="invite">
-  <img class="card" src="img/invitation-2.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY.">
+  <div class="card"><img src="img/invitation-2.webp" width="1429" height="2000" alt="Abid &amp; Sumbal. Shaheen cordially invites your presence at her son's wedding reception. Terrace on the Park, Corona, NY."><i class="foil" aria-hidden="true"></i></div>
   <a class="next" href="#date">Reveal the date</a>
 </section>
 <section id="date">
@@ -214,9 +232,10 @@ main #date .frame .tl,main #date .frame .br{width:33%!important}
 <section id="end">
   <h2><i>C</i>ountdown</h2>
   <div id="clock"><div><b>0</b>days</div><div><b>0</b>hours</div><div><b>0</b>minutes</div><div><b>0</b>seconds</div></div>
-  <p class="when">Saturday, March 27, 2027<br>6:00 PM to 11:00 PM</p>
-  <p>We look forward to celebrating with you</p>
+  <svg class="leafline" viewBox="-104 -13 208 26" aria-hidden="true"><g stroke="#5b7850" stroke-width=".8" stroke-linejoin="round"><g transform="scale(1 1)"><path d="M14 0H92" fill="none" stroke="url(#fh)" stroke-width="1.1"/><path transform="translate(20.0 0.0)rotate(-34)scale(0.75)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(20.0 0.0)rotate(34)scale(0.75)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(33.0 0.0)rotate(-34)scale(0.70)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(33.0 0.0)rotate(34)scale(0.70)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(46.0 0.0)rotate(-34)scale(0.62)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(46.0 0.0)rotate(34)scale(0.62)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(58.0 0.0)rotate(-34)scale(0.55)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(58.0 0.0)rotate(34)scale(0.55)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(69.0 0.0)rotate(-34)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(69.0 0.0)rotate(34)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(88.0 0.0)rotate(0)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/></g><g transform="scale(-1 1)"><path d="M14 0H92" fill="none" stroke="url(#fh)" stroke-width="1.1"/><path transform="translate(20.0 0.0)rotate(-34)scale(0.75)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(20.0 0.0)rotate(34)scale(0.75)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(33.0 0.0)rotate(-34)scale(0.70)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(33.0 0.0)rotate(34)scale(0.70)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(46.0 0.0)rotate(-34)scale(0.62)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(46.0 0.0)rotate(34)scale(0.62)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(58.0 0.0)rotate(-34)scale(0.55)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(58.0 0.0)rotate(34)scale(0.55)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/><path transform="translate(69.0 0.0)rotate(-34)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#b5c6aa"/><path transform="translate(69.0 0.0)rotate(34)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#e4ebde"/><path transform="translate(88.0 0.0)rotate(0)scale(0.45)" d="M0 0C5 -7 14 -7 20 0C14 6 5 6 0 0ZM1 0H16" fill="#cfdac6"/></g></g><g transform="translate(0.0 0.0)scale(0.72)" stroke="#b98aac" stroke-width=".9"><path transform="rotate(0)" d="M0 0C-6 -4 -6 -12 0 -13C6 -12 6 -4 0 0Z" fill="#f6e3ef"/><path transform="rotate(72)" d="M0 0C-6 -4 -6 -12 0 -13C6 -12 6 -4 0 0Z" fill="#f0d5e7"/><path transform="rotate(144)" d="M0 0C-6 -4 -6 -12 0 -13C6 -12 6 -4 0 0Z" fill="#f6e3ef"/><path transform="rotate(216)" d="M0 0C-6 -4 -6 -12 0 -13C6 -12 6 -4 0 0Z" fill="#f0d5e7"/><path transform="rotate(288)" d="M0 0C-6 -4 -6 -12 0 -13C6 -12 6 -4 0 0Z" fill="#f6e3ef"/><circle r="2.8" fill="#8a5f9c" stroke="none"/><circle r="4.6" fill="none" stroke-dasharray=".1 2.4" stroke="#8a5f9c" stroke-width="1.3"/></g></svg>
+  <p class="wish">We look forward to celebrating with you.<br>Please keep us in your prayers.</p>
   <p class="sign"><i>A</i>bid &amp; <i>S</i>umbal</p>
+  <p class="day">03.27.2027</p>
   <img class="divider" src="img/divider.webp" alt="">
   <button class="link" id="replay">Replay opening</button>
 </section>
