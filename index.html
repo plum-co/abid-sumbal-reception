@@ -50,7 +50,7 @@ h2 i,.sign i{font-style:normal}
 .door+.door{inset:0 0 0 50%;background:linear-gradient(270deg,var(--bg) 94%,#f1eeed);transform-origin:right}
 .door img{position:absolute;top:0;left:0;width:min(47vw,360px)}
 .door+.door img{top:auto;left:auto;bottom:0;right:0}
-/* 1.5s on the initials, then 1.5s for the doors, easing in and out */
+/* 0.7s on the initials, then 1.5s for the doors, easing in and out */
 #cover.gone .door{animation:openL 1.5s linear both}#cover.gone .door+.door{animation-name:openR}
 @keyframes openL{0.00%{transform:rotateY(-0.00deg)}3.33%{transform:rotateY(-4.24deg)}6.67%{transform:rotateY(-8.48deg)}10.00%{transform:rotateY(-12.70deg)}13.33%{transform:rotateY(-16.91deg)}16.67%{transform:rotateY(-21.09deg)}20.00%{transform:rotateY(-25.24deg)}23.33%{transform:rotateY(-29.36deg)}26.67%{transform:rotateY(-33.43deg)}30.00%{transform:rotateY(-37.45deg)}33.33%{transform:rotateY(-41.41deg)}36.67%{transform:rotateY(-45.30deg)}40.00%{transform:rotateY(-49.12deg)}43.33%{transform:rotateY(-52.85deg)}46.67%{transform:rotateY(-56.48deg)}50.00%{transform:rotateY(-60.00deg)}53.33%{transform:rotateY(-63.40deg)}56.67%{transform:rotateY(-66.67deg)}60.00%{transform:rotateY(-69.79deg)}63.33%{transform:rotateY(-72.74deg)}66.67%{transform:rotateY(-75.52deg)}70.00%{transform:rotateY(-78.11deg)}73.33%{transform:rotateY(-80.48deg)}76.67%{transform:rotateY(-82.62deg)}80.00%{transform:rotateY(-84.52deg)}83.33%{transform:rotateY(-86.16deg)}86.67%{transform:rotateY(-87.52deg)}90.00%{transform:rotateY(-88.60deg)}93.33%{transform:rotateY(-89.37deg)}96.67%{transform:rotateY(-89.84deg)}100.00%{transform:rotateY(-90.00deg)}}
 @keyframes openR{0.00%{transform:rotateY(0.00deg)}3.33%{transform:rotateY(4.24deg)}6.67%{transform:rotateY(8.48deg)}10.00%{transform:rotateY(12.70deg)}13.33%{transform:rotateY(16.91deg)}16.67%{transform:rotateY(21.09deg)}20.00%{transform:rotateY(25.24deg)}23.33%{transform:rotateY(29.36deg)}26.67%{transform:rotateY(33.43deg)}30.00%{transform:rotateY(37.45deg)}33.33%{transform:rotateY(41.41deg)}36.67%{transform:rotateY(45.30deg)}40.00%{transform:rotateY(49.12deg)}43.33%{transform:rotateY(52.85deg)}46.67%{transform:rotateY(56.48deg)}50.00%{transform:rotateY(60.00deg)}53.33%{transform:rotateY(63.40deg)}56.67%{transform:rotateY(66.67deg)}60.00%{transform:rotateY(69.79deg)}63.33%{transform:rotateY(72.74deg)}66.67%{transform:rotateY(75.52deg)}70.00%{transform:rotateY(78.11deg)}73.33%{transform:rotateY(80.48deg)}76.67%{transform:rotateY(82.62deg)}80.00%{transform:rotateY(84.52deg)}83.33%{transform:rotateY(86.16deg)}86.67%{transform:rotateY(87.52deg)}90.00%{transform:rotateY(88.60deg)}93.33%{transform:rotateY(89.37deg)}96.67%{transform:rotateY(89.84deg)}100.00%{transform:rotateY(90.00deg)}}
@@ -249,8 +249,8 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const cover=$('cover'),main=document.querySelector('main');
 const shut=v=>{cover.classList.toggle('gone',!v);main.inert=v;cover.inert=!v};
 shut(true);
-/* hold on the initials for 1.5s, then open */
-const open=()=>requestAnimationFrame(()=>setTimeout(()=>shut(false),1500));
+/* hold on the initials for 0.7s, then open */
+const open=()=>requestAnimationFrame(()=>setTimeout(()=>shut(false),700));
 open();
 $('replay').onclick=()=>{main.scrollTo({top:0,behavior:'instant'});cover.classList.add('reset');shut(true);cover.offsetWidth;cover.classList.remove('reset');open()};
 const foil=$('foil'),g=foil.getContext('2d',{willReadFrequently:true}),css=getComputedStyle(document.documentElement);
