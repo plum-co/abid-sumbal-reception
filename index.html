@@ -226,7 +226,10 @@ main #end{padding-top:14px;padding-bottom:12px}
     <fieldset><legend>Will you be attending?</legend><div class="pick">
       <span><input type="radio" id="yes" name="attending" value="Yes" required><label for="yes">Joyfully accept</label></span>
       <span><input type="radio" id="no" name="attending" value="No"><label for="no">Regretfully decline</label></span></div></fieldset>
-    <label id="party"><b>Who is in your party?</b><small>Names or relation (partner, children) and the total number of people, including you</small><textarea id="guests" rows="4" maxlength="800" required></textarea></label>
+    <fieldset id="party"><legend>Will you be bringing a guest?</legend><div class="pick">
+      <span><input type="radio" id="plus" name="bringing" value="Yes" required><label for="plus">Yes</label></span>
+      <span><input type="radio" id="solo" name="bringing" value="No"><label for="solo">No</label></span></div></fieldset>
+    <label id="guestRow" hidden><b>Your guest’s full name</b><input type="text" id="guest" autocomplete="off" maxlength="120"></label>
     <button class="btn solid" id="send">Send RSVP</button><p id="msg" role="status"></p>
   </form>
   <div id="thanks" tabindex="-1" hidden><h2><i>T</i>hank you</h2><p id="thanksText"></p><button class="link" id="again">Send another RSVP</button></div>
@@ -289,19 +292,21 @@ paint();document.fonts.ready.then(paint);document.fonts.load('40px '+css.getProp
 /* RSVP: replies go to a Google Form, which files them in the couple's spreadsheet */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSemHEek0lEYQ98BYsrr4CXNEFO__aHgf3evW7a_KmDa6fZwOw/formResponse';
 const form=$('form'),msg=$('msg');
-const party=()=>{const n=$('no').checked;$('party').hidden=n;$('guests').required=!n};
-$('yes').onchange=$('no').onchange=party;
+const party=()=>{const n=$('no').checked,g=!n&&$('plus').checked;$('party').hidden=n;$('plus').required=!n;$('guestRow').hidden=!g;$('guest').required=g};
+$('yes').onchange=$('no').onchange=$('plus').onchange=$('solo').onchange=party;
 form.onsubmit=async e=>{
   e.preventDefault();
-  const name=$('who').value.trim(),yes=$('yes').checked;
+  const name=$('who').value.trim(),yes=$('yes').checked,plus=yes&&$('plus').checked,guest=$('guest').value.trim();
   if(!name){msg.textContent='Please enter your name.';$('who').focus();return}
+  if(plus&&!guest){msg.textContent='Please enter your guest’s name.';$('guest').focus();return}
   if(form.elements.website.value)return;
   $('send').disabled=true;msg.textContent='Sending…';
   try{
     await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({
       'entry.351820395':name,
       'entry.1847127655':yes?'Yes':'No',
-      'entry.836400065':yes?$('guests').value.replace(/\s*\n\s*/g,', ').trim():'',
+      'entry.1503487824':yes?(plus?'2':'1'):'0',
+      'entry.836400065':plus?guest:''
     })});
     $('thanksText').textContent=yes?'Your RSVP has been sent. We can’t wait to celebrate with you.':'Your RSVP has been sent. You will be missed.';
     form.reset();party();msg.textContent='';form.hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});
